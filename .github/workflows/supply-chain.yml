@@ -37,7 +37,7 @@ jobs:
             echo "No workspace packages; skipping cargo deny."
           fi
 
-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25
+      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd
         if: steps.pkgs.outputs.count != '0'
         with:
           command: check
@@ -66,7 +66,7 @@ jobs:
         with:
           toolchain: 1.94.0
 
-      - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21
+      - uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c
         if: steps.lock.outputs.present == 'true'
         with:
           tool: cargo-audit@0.22.2
